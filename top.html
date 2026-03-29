@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Тур в Аламединское ущелье | Выпускникам 9 класса</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f6f9fc;
+            color: #1a2c3e;
+            line-height: 1.4;
+        }
+
+        /* декор-фон */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 10% 20%, rgba(70, 180, 130, 0.03) 0%, rgba(30, 100, 80, 0.02) 100%);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* главный хедер */
+        .hero {
+            background: linear-gradient(135deg, #1e5a3a 0%, #0f3b28 100%);
+            border-radius: 3rem;
+            padding: 2rem 2rem 2rem 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "🌿";
+            font-size: 240px;
+            position: absolute;
+            bottom: -30px;
+            right: -20px;
+            opacity: 0.1;
+            pointer-events: none;
+            transform: rotate(10deg);
+        }
+
+        .hero-tag {
+            background: #f4c542;
+            color: #1e3a2f;
+            font-weight: 800;
+            font-size: 1rem;
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 3.4rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            max-width: 800px;
+        }
+
+        .hero-highlight {
+            color: #ffdd99;
+            border-bottom: 3px solid #f4c542;
+            display: inline-block;
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            color: #e0f2e9;
+            margin-top: 1rem;
+            max-width: 600px;
+            font-weight: 500;
+        }
+
+        .hero-phone {
+            margin-top: 1.8rem;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.7rem 1.6rem;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .hero-phone i {
+            font-size: 1.4rem;
+            color: #f4c542;
+        }
+
+        /* сетка преимуществ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem 1.2rem;
+            text-align: center;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: #1e5a3a;
+        }
+
+        .feature-card p {
+            color: #2c4b3e;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        /* основной блок про тур */
+        .info-block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-text {
+            flex: 2;
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.08);
+        }
+
+        .info-text h2 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #1e3b2c;
+            margin-bottom: 1rem;
+            border-left: 6px solid #f4c542;
+            padding-left: 1rem;
+        }
+
+        .info-text p {
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: #2d3e35;
+            margin-bottom: 1.2rem;
+        }
+
+        .highlight-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        .highlight-list li i {
+            color: #1e5a3a;
+            font-size: 1.3rem;
+            width: 28px;
+        }
+
+        .waterfall-badge {
+            background: linear-gradient(120deg, #d4f1f9, #b2e0f0);
+            border-radius: 2rem;
+            padding: 0.8rem 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #005f73;
+            margin-top: 1rem;
+        }
+
+        .info-side {
+            flex: 1.2;
+            background: #fff7ed;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 1px solid #ffe6c7;
+        }
+
+        .info-side h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #b45f1b;
+            margin-bottom: 1rem;
+        }
+
+        .price-badge {
+            background: #1e5a3a;
+            border-radius: 1.5rem;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-badge span {
+            font-size: 2.2rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .btn-call {
+            display: block;
+            background: #f4c542;
+            color: #1e3a2f;
+            text-align: center;
+            padding: 1rem;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border-radius: 3rem;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-top: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .btn-call i {
+            margin-right: 8px;
+        }
+
+        .btn-call:hover {
+            background: #e0b03b;
+            transform: scale(0.98);
+        }
+
+        /* галерея впечатлений */
+        .gallery-section {
+            margin-top: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            color: #1a3b2c;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .gallery-item {
+            background: #eef4ea;
+            border-radius: 1.5rem;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: 0.2s;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+            font-weight: 600;
+            color: #2c5a3e;
+            text-align: center;
+        }
+
+        .gallery-item i {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            color: #378a5e;
+        }
+
+        .gallery-item span {
+            font-size: 0.9rem;
+        }
+
+        /* отзыв выпускника */
+        .testimonial {
+            background: #ffffffcc;
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            margin-top: 3rem;
+            padding: 1.8rem;
+            border: 1px solid #e2efda;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+
+        .testimonial p {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #2c4f3a;
+        }
+
+        .testimonial .author {
+            font-weight: 800;
+            margin-top: 0.8rem;
+            color: #1e5a3a;
+        }
+
+        /* футер с телефоном */
+        .footer {
+            margin-top: 3.5rem;
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #cbdcd2;
+        }
+
+        .phone-big {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e5a3a;
+            letter-spacing: 1px;
+            background: #eef6f1;
+            display: inline-block;
+            padding: 0.4rem 2rem;
+            border-radius: 60px;
+            margin-bottom: 0.8rem;
+        }
+
+        .copyright {
+            color: #5f7b6b;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero-phone {
+                font-size: 1rem;
+                padding: 0.5rem 1.2rem;
+            }
+            .info-text h2 {
+                font-size: 1.6rem;
+            }
+            .phone-big {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-pattern"></div>
+<div class="container">
+    <!-- Герой-блок с основной информацией -->
+    <div class="hero">
+        <div class="hero-tag">
+            <i class="fas fa-graduation-cap"></i> СПЕЦИАЛЬНО ДЛЯ ВЫПУСКНИКОВ 9-го КЛАССА!
+        </div>
+        <h1>ТУР в <span class="hero-highlight">АЛАМЕДИНСКОЕ УЩЕЛЬЕ</span></h1>
+        <div class="hero-sub">
+            Живописный водопад, драйвовая компания и незабываемый финал учебного года
+        </div>
+        <div class="hero-phone">
+            <i class="fas fa-phone-alt"></i> 0707 082820
+        </div>
+    </div>
+
+    <!-- Блок ключевых преимуществ (вдохновлён из картинки) -->
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">💧🏞️</div>
+            <h3>Живописный ВОДОПАД!</h3>
+            <p>Мощь горной стихии и кристальная вода</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🚐🔄</div>
+            <h3>ДОРОГА туда и обратно!</h3>
+            <p>Комфортный трансфер из Бишкека с опытными водителями</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🍲🥘</div>
+            <h3>ВКУСНОЕ ПИТАНИЕ!</h3>
+            <p>Горячий обед на природе, пикник с десертами</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎤🤸</div>
+            <h3>ВЕСЁЛЫЕ ГИДЫ!</h3>
+            <p>Игры, конкурсы, фотосессии и отличное настроение</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">👥🎓</div>
+            <h3>ДРУЖНАЯ КОМПАНИЯ!</h3>
+            <p>Только выпускники 9-х классов, новая глава дружбы</p>
+        </div>
+    </div>
+
+    <!-- Детали тура + специальное предложение -->
+    <div class="info-block">
+        <div class="info-text">
+            <h2>Аламединское ущелье — место силы и красоты</h2>
+            <p>Проведите незабываемый день в одном из красивейших уголков Кыргызстана. Вас ждёт каскад водопадов, альпийские луга и чистейший горный воздух. Мы создали программу специально для <strong>выпускников 9-х классов</strong> — чтобы отпраздновать окончание школы ярко и активно!</p>
+            <ul class="highlight-list">
+                <li><i class="fas fa-mountain-sun"></i> Легкая пешая тропа к водопаду (30 мин)</li>
+                <li><i class="fas fa-utensils"></i> Обед с пловом, мясом на мангале и свежими овощами</li>
+                <li><i class="fas fa-camera"></i> Профессиональные фото на фоне водопада</li>
+                <li><i class="fas fa-fire"></i> Вечерний костёр с гитарой и выпускной караоке-баттл</li>
+                <li><i class="fas fa-bus"></i> Трансфер из центра города и обратно</li>
+            </ul>
+            <div class="waterfall-badge">
+                <i class="fas fa-water"></i> Гарантированно потрясающие эмоции
+            </div>
+        </div>
+        <div class="info-side">
+            <h3><i class="fas fa-ticket-alt"></i> Для выпускников</h3>
+            <div class="price-badge">
+                <span>⭐ Спеццена ⭐</span>
+                от 1850 сом
+            </div>
+            <p><i class="fas fa-check-circle" style="color:#1e5a3a"></i> Включено: транспорт, гид, питание, экскурсия</p>
+            <p><i class="fas fa-clock"></i> Выезд: суббота / воскресенье в 9:00</p>
+            <p><i class="fas fa-users"></i> Группы до 25 человек — только 9 классы!</p>
+            <a href="tel:0707082820" class="btn-call"><i class="fas fa-phone"></i> Забронировать по номеру 0707 082820</a>
+            <p style="margin-top: 1rem; font-size: 0.8rem; text-align: center;">✧ места ограничены ✧</p>
+        </div>
+    </div>
+
+    <!-- Галерея впечатлений (эмодзи-сцены) -->
+    <div class="gallery-section">
+        <h2><i class="fas fa-images"></i> Моменты тура в ущелье</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><i class="fas fa-waterfall"></i><span>Водопад «Серебряный»</span></div>
+            <div class="gallery-item"><i class="fas fa-hiking"></i><span>Поход к водопаду</span></div>
+            <div class="gallery-item"><i class="fas fa-drumstick-bite"></i><span>Пикник на поляне</span></div>
+            <div class="gallery-item"><i class="fas fa-music"></i><span>Гитара у костра</span></div>
+            <div class="gallery-item"><i class="fas fa-users"></i><span>Выпускная вечеринка</span></div>
+            <div class="gallery-item"><i class="fas fa-tree"></i><span>Еловый лес</span></div>
+        </div>
+    </div>
+
+    <!-- Отзыв от выпускника прошлого года (мотивация) -->
+    <div class="testimonial">
+        <p>✨ «Это был лучший выпускной! Водопад невероятный, гиды зажигали, а еда — пальчики оближешь. Мы с классом до сих пор вспоминаем тот тур в Аламединское ущелье. Всем советую!» ✨</p>
+        <div class="author">— Алина, выпускница 9 класса, 2025</div>
+    </div>
+
+    <!-- Дополнительный блок почему именно Аламедин -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2.5rem;">
+        <div style="flex:1; background: white; border-radius: 1.5rem; padding: 1.5rem;">
+            <i class="fas fa-clock" style="font-size: 2rem; color:#1e5a3a"></i>
+            <h3 style="margin: 0.5rem 0;">Программа дня</h3>
+            <p>09:00 – Сбор и выезд <br>
+            11:00 – Прибытие, инструктаж <br>
+            11:30 – Треккинг к водопаду <br>
+            13:00 – Обед на природе <br>
+            14:30 – Игры, командные квесты <br>
+            16:00 – Фотосессия у водопада <br>
+            17:30 – Ужин / чай с выпечкой <br>
+            19:00 – Отъезд в город</p>
+        </div>
+        <div style="flex:1; background: #fef7e0; border-radius: 1.5rem; padding: 1.5rem;">
+            <i class="fas fa-suitcase" style="font-size: 2rem; color:#b45f1b"></i>
+            <h3 style="margin: 0.5rem 0;">Что взять с собой</h3>
+            <p>✅ Удобная обувь и одежда по погоде <br>
+            ✅ Ветровка/дождевик (в горах переменчиво) <br>
+            ✅ Фотоаппарат / powerbank <br>
+            ✅ Хорошее настроение и желание веселиться!</p>
+            <p style="margin-top: 10px;"><i class="fas fa-water"></i> Мы предоставим воду, перекус и гидов.</p>
+        </div>
+        <div style="flex:1; background: #e5f3ec; border-radius: 1.5rem; padding: 1.5rem;">
+            <i class="fas fa-shield-alt" style="font-size: 2rem; color:#1e5a3a"></i>
+            <h3 style="margin: 0.5rem 0;">Безопасность</h3>
+            <p>Опытные гиды-спасатели, аптечка, связь. Маршрут проверен и адаптирован для подростков. Страховка на каждого участника.</p>
+        </div>
+    </div>
+
+    <!-- Призыв к действию и повтор контакта -->
+    <div class="footer">
+        <div class="phone-big">
+            <i class="fas fa-phone-alt"></i> 0707 082820
+        </div>
+        <p style="margin: 0.5rem 0 0.2rem; font-weight: 600;">📞 Звоните или пишите WhatsApp — организуем тур для ВАШЕГО класса!</p>
+        <p style="font-size: 0.9rem;">Скидка для группы от 15 человек + подарок — футболка выпускника</p>
+        <div class="copyright">
+            © 2026 Тур в Аламединское ущелье | Для выпускников 9-х классов | Яркие эмоции, горы, водопад
+        </div>
+    </div>
+</div>
+
+<!-- Добавляем плавный скролл и интерактив для кнопок -->
+<script>
+    // просто для эстетики: клик по телефону не требует доп. логики, но можно добавить лёгкий эффект
+    document.querySelectorAll('.btn-call, .hero-phone, .phone-big').forEach(el => {
+        if(el.tagName === 'A') return;
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', () => {
+            window.location.href = 'tel:0707082820';
+        });
+    });
+    // Анимация появления карточек (легкий fade-in)
+    const cards = document.querySelectorAll('.feature-card, .info-text, .info-side, .gallery-item, .testimonial');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(12px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.4s ease';
+        observer.observe(card);
+    });
+</script>
+</body>
+</html>
